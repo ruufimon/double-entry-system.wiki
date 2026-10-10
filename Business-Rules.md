@@ -19,8 +19,11 @@
    appending an inverse transaction. A transaction can be reversed only once.
 4. **Derived balance.** An account's balance is always calculated from its
    ledger entries; it is never stored or set directly.
-5. **No overdraft.** A withdrawal or bill payment is applied only when the
-   available balance covers the full amount, including under concurrent requests.
+5. **No overdraft.** A withdrawal, transfer, or bill payment is applied only
+   when the available balance covers the full amount, including under
+   concurrent requests.
+6. **Atomic transfer.** A transfer contains the source debit and destination
+   credit in one transaction. Both accounts must exist and must be different.
 
 ## How business operations map to ledger entries
 
@@ -28,11 +31,13 @@
 | --- | --- | --- | --- |
 | Deposit | Cash | Customer | Increase |
 | Withdrawal | Customer | Cash | Decrease |
+| Transfer | Source customer | Destination customer | Decrease for source; increase for destination |
 | Bill payment | Customer | Biller clearing | Decrease |
 | Bill payment reversal | Biller clearing | Customer | Increase |
 
-Customers see business operations (Deposit, Withdrawal, Bill payment, Bill
-payment reversal) rather than debit and credit directions.
+Customers see business operations (Deposit, Withdrawal, Transfer sent,
+Transfer received, Bill payment, Bill payment reversal) rather than debit and
+credit directions.
 
 ## Demo data
 

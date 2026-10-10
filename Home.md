@@ -1,14 +1,16 @@
 # Double-Entry Banking System
 
 A small full-stack banking application (Scala/Scalatra backend, Angular UI) that
-demonstrates deposits, withdrawals, and event-driven bill payments backed by an
-immutable double-entry ledger.
+demonstrates deposits, withdrawals, atomic account transfers, and event-driven
+bill payments backed by an immutable double-entry ledger.
 
 > This is an educational implementation. All data is held in memory and is reset
 > when the backend restarts.
 
 ## Pages
 
+- [[New Engineer Onboarding]]: system overview, architecture, flows, code map,
+  and development guide
 - [[Requirements]]: functional requirements with acceptance criteria
 - [[Business Rules]]: validation rules and ledger invariants
 - [[Bill Payment Flow]]: asynchronous payment, settlement, and reversal

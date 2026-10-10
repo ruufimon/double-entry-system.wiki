@@ -23,6 +23,16 @@ points at the Playwright end-to-end tests in `ui/e2e/`.
 | MON-4 | Amounts are validated before submission. | Zero, negative, non-numeric, or more-than-two-decimal amounts are rejected in the form and never sent to the API. | `money-operations.spec.ts`: blocks invalid amounts |
 | MON-5 | Concurrent withdrawals cannot overdraw an account. | Parallel withdrawals against the same account never produce a negative balance. | Backend: `InMemoryLedgerRepositorySpec` |
 
+## Transfers
+
+| ID | Requirement | Acceptance criteria | Verified by |
+| --- | --- | --- | --- |
+| TRN-1 | A customer can transfer funds to another existing account. | The source decreases and destination increases by the same amount in one ledger transaction. | `transfer.spec.ts`: transfers funds and records linked activity |
+| TRN-2 | Transfer activity identifies direction and counterparty. | The source shows **Transfer sent**, the destination shows **Transfer received**, both share a transfer ID, and each names the other account. | `transfer.spec.ts` |
+| TRN-3 | A transfer cannot overdraw the source. | Insufficient funds return `409`; neither account balance changes and no transfer activity is written. | Backend: `BankingServletSpec`, `TransferServiceSpec` |
+| TRN-4 | Both transfer accounts must exist and differ. | Missing accounts return `404`; transferring to the same account returns `same_account_transfer`. | Backend: `BankingServletSpec` |
+| TRN-5 | Concurrent transfers remain atomic. | Parallel transfers cannot overdraw the source or over-credit a destination. | Backend: `InMemoryLedgerRepositorySpec` |
+
 ## Bill payment
 
 | ID | Requirement | Acceptance criteria | Verified by |
